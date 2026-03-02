@@ -1,5 +1,7 @@
 # Full-Stack Agentic AI Orchestrator
+
 ## Complete Agent, Persona & Skill Architecture for Parallel Frontend + Backend Development
+
 ### Version 2026.2 — Based on Latest Production Patterns (Feb 2026)
 
 > **This is the full monolithic reference.** For focused reading, use the split files below.
@@ -8,15 +10,16 @@
 
 ## Split Files (Recommended)
 
-| File | What's inside |
-|---|---|
-| [README.md](README.md) | Index, system diagram, agent roster table, quality gates |
-| [personas/](personas/README.md) | All 17 agent personas — one file per agent, organised by tier |
-| [patterns.md](patterns.md) | 5 orchestration patterns with ASCII diagrams + selector |
-| [skills.md](skills.md) | Skill taxonomy, MCP registry (13 servers), anti-patterns |
-| [architecture.md](architecture.md) | 7-layer stack, Git worktrees, memory tiers, observability |
-| [frameworks.md](frameworks.md) | Framework matrix, recommended composite stack, tech choices |
-| [quickstart.md](quickstart.md) | CrewAI YAML, LangGraph Python, Claude SDK TypeScript, Docker Compose, GitHub Actions |
+| File                                     | What's inside                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [README.md](README.md)                   | Index, system diagram, agent roster table, quality gates                                    |
+| [personas/](personas/README.md)          | All 17 agent personas — one file per agent, organised by tier                               |
+| [patterns.md](patterns.md)               | 5 orchestration patterns with ASCII diagrams + selector                                     |
+| [skills.md](skills.md)                   | Skill taxonomy, MCP registry (13 servers), anti-patterns                                    |
+| [architecture.md](architecture.md)       | 7-layer stack, Git worktrees, memory tiers, observability                                   |
+| [frameworks.md](frameworks.md)           | Framework matrix, recommended composite stack, tech choices                                 |
+| [quickstart.md](quickstart.md)           | CrewAI YAML, LangGraph Python, Claude SDK TypeScript, Docker Compose, GitHub Actions        |
+| [express-backend.md](express-backend.md) | Express-Template backend — folder structure, all params, feature scaffolding, agent mapping |
 
 ---
 
@@ -1405,7 +1408,8 @@ agents:
       A principal engineer with 15 years experience in full-stack systems.
       Expert in API-first design, parallel team coordination, and quality gates.
     llm: claude-opus-4-6
-    tools: [task_decomposer, openapi_generator, agent_spawner, git_worktree_manager]
+    tools:
+      [task_decomposer, openapi_generator, agent_spawner, git_worktree_manager]
     max_iter: 20
     memory: true
 
@@ -1414,7 +1418,8 @@ agents:
     goal: "Translate requirements into component hierarchies and TypeScript interfaces."
     backstory: "Design systems engineer focused on reusability, accessibility, performance."
     llm: claude-sonnet-4-6
-    tools: [file_reader, component_tree_generator, typescript_interface_generator]
+    tools:
+      [file_reader, component_tree_generator, typescript_interface_generator]
     max_iter: 15
     memory: true
 
@@ -1423,7 +1428,14 @@ agents:
     goal: "Implement typed, tested, accessible UI components with co-located tests."
     backstory: "Frontend engineer specializing in React hooks and composition patterns."
     llm: claude-sonnet-4-6
-    tools: [code_writer, linter_runner, type_checker, test_runner, storybook_generator]
+    tools:
+      [
+        code_writer,
+        linter_runner,
+        type_checker,
+        test_runner,
+        storybook_generator,
+      ]
     max_iter: 30
     memory: true
 
@@ -1432,7 +1444,13 @@ agents:
     goal: "Wire components to real data via TanStack Query, Zustand, and typed API clients."
     backstory: "Frontend architect who eliminated prop-drilling in 50+ projects."
     llm: claude-sonnet-4-6
-    tools: [code_writer, type_generator_from_openapi, api_mock_generator, test_runner]
+    tools:
+      [
+        code_writer,
+        type_generator_from_openapi,
+        api_mock_generator,
+        test_runner,
+      ]
     max_iter: 20
     memory: true
 
@@ -1450,7 +1468,13 @@ agents:
     goal: "Generate optimized schemas, migrations, and ORM models from API contracts."
     backstory: "Data engineer who thinks in indexes, query plans, and normalization."
     llm: claude-sonnet-4-6
-    tools: [sql_schema_generator, orm_model_generator, migration_runner, er_diagram_generator]
+    tools:
+      [
+        sql_schema_generator,
+        orm_model_generator,
+        migration_runner,
+        er_diagram_generator,
+      ]
     max_iter: 20
     memory: true
 
@@ -1477,7 +1501,8 @@ agents:
     goal: "Design and run test suites achieving >80% coverage and passing all E2E flows."
     backstory: "QA engineer who builds testing frameworks, not just tests."
     llm: claude-sonnet-4-6
-    tools: [playwright_runner, jest_runner, supertest_runner, pact_runner, k6_runner]
+    tools:
+      [playwright_runner, jest_runner, supertest_runner, pact_runner, k6_runner]
     max_iter: 25
     memory: true
 
@@ -1495,7 +1520,13 @@ agents:
     goal: "Merge all parallel worktree branches and produce a deployment-ready PR."
     backstory: "Senior engineer specializing in integrating distributed team outputs."
     llm: claude-opus-4-6
-    tools: [git_merge_tool, integration_test_runner, pr_creator, release_notes_generator]
+    tools:
+      [
+        git_merge_tool,
+        integration_test_runner,
+        pr_creator,
+        release_notes_generator,
+      ]
     max_iter: 15
     memory: true
 ```
@@ -1599,7 +1630,12 @@ const agents = {
 Your role: Decompose full-stack development requests into parallel FE and BE workstreams.
 Always start by generating an OpenAPI contract. Request human approval before spawning agents.
 Output all decisions as structured JSON. Never write code directly — delegate to specialists.`,
-    tools: ["task_decomposer", "openapi_generator", "human_checkpoint", "spawn_agent"],
+    tools: [
+      "task_decomposer",
+      "openapi_generator",
+      "human_checkpoint",
+      "spawn_agent",
+    ],
   },
 
   uiArchitect: {
@@ -1644,7 +1680,12 @@ Apply DDD principles. Never put business logic in controllers or data access lay
     system: `You are the Quality Assurance Lead.
 Your role: Run E2E, integration, contract, and load tests. Enforce quality gates.
 Do not sign off unless coverage >= 80% and all E2E tests pass.`,
-    tools: ["playwright_runner", "jest_runner", "pact_runner", "coverage_reporter"],
+    tools: [
+      "playwright_runner",
+      "jest_runner",
+      "pact_runner",
+      "coverage_reporter",
+    ],
   },
 
   synthesisAgent: {
@@ -1800,101 +1841,102 @@ Final:
 
 ### All 17 Agents — Quick Reference
 
-| Agent | Tier | Squad | Model | Worktree | Max Iter |
-|---|---|---|---|---|---|
-| MasterOrchestrator | T0 | Orchestration | claude-opus-4-6 | main | 20 |
-| SynthesisAgent | T3 | Synthesis | claude-opus-4-6 | main | 15 |
-| UIArchitect | T1A | Frontend | claude-sonnet-4-6 | fe-worktree | 15 |
-| ComponentDeveloper | T1A | Frontend | claude-sonnet-4-6 | fe-worktree | 30 |
-| StylingAgent | T1A | Frontend | claude-sonnet-4-6 | fe-worktree | 20 |
-| StateAgent | T1A | Frontend | claude-sonnet-4-6 | fe-worktree | 20 |
-| A11yUXAgent | T1A | Frontend | claude-sonnet-4-6 | fe-worktree | 15 |
-| APIArchitect | T1B | Backend | claude-sonnet-4-6 | be-worktree | 15 |
-| DataModelAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree | 20 |
-| BusinessLogicAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree | 30 |
-| AuthSecurityAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree | 20 |
-| IntegrationAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree | 20 |
-| QAOrchestrator | T2 | CrossCutting | claude-sonnet-4-6 | qa-worktree | 25 |
-| DevOpsAgent | T2 | CrossCutting | claude-sonnet-4-6 | infra-worktree | 20 |
-| CodeReviewAgent | T2 | CrossCutting | claude-sonnet-4-6 | main | 20 |
-| DocumentationAgent | T2 | CrossCutting | claude-sonnet-4-6 | docs-worktree | 15 |
-| PerformanceAgent | T2 | CrossCutting | claude-sonnet-4-6 | main | 20 |
+| Agent              | Tier | Squad         | Model             | Worktree       | Max Iter |
+| ------------------ | ---- | ------------- | ----------------- | -------------- | -------- |
+| MasterOrchestrator | T0   | Orchestration | claude-opus-4-6   | main           | 20       |
+| SynthesisAgent     | T3   | Synthesis     | claude-opus-4-6   | main           | 15       |
+| UIArchitect        | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    | 15       |
+| ComponentDeveloper | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    | 30       |
+| StylingAgent       | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    | 20       |
+| StateAgent         | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    | 20       |
+| A11yUXAgent        | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    | 15       |
+| APIArchitect       | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    | 15       |
+| DataModelAgent     | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    | 20       |
+| BusinessLogicAgent | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    | 30       |
+| AuthSecurityAgent  | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    | 20       |
+| IntegrationAgent   | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    | 20       |
+| QAOrchestrator     | T2   | CrossCutting  | claude-sonnet-4-6 | qa-worktree    | 25       |
+| DevOpsAgent        | T2   | CrossCutting  | claude-sonnet-4-6 | infra-worktree | 20       |
+| CodeReviewAgent    | T2   | CrossCutting  | claude-sonnet-4-6 | main           | 20       |
+| DocumentationAgent | T2   | CrossCutting  | claude-sonnet-4-6 | docs-worktree  | 15       |
+| PerformanceAgent   | T2   | CrossCutting  | claude-sonnet-4-6 | main           | 20       |
 
 ---
 
 ### Orchestration Pattern Selector
 
-| Pattern | Best For | Parallel | Human Gates | Speed |
-|---|---|---|---|---|
-| A — Hierarchical Supervisor | New features, greenfield, shared contract | Yes | 3 | Medium |
-| B — Event-Driven | CI/CD, drift detection, PR review | Yes | 1 | Fast |
-| C — Sequential Pipeline | Compliance, audits, strict ordering | No | 3 | Slow |
-| D — Swarm / Parallel Specialists | Large refactors, bulk file changes | Maximum | 2 | Fastest |
-| E — Supervisor-of-Supervisors | Enterprise monorepos, multi-project | Yes | 4 | Medium |
+| Pattern                          | Best For                                  | Parallel | Human Gates | Speed   |
+| -------------------------------- | ----------------------------------------- | -------- | ----------- | ------- |
+| A — Hierarchical Supervisor      | New features, greenfield, shared contract | Yes      | 3           | Medium  |
+| B — Event-Driven                 | CI/CD, drift detection, PR review         | Yes      | 1           | Fast    |
+| C — Sequential Pipeline          | Compliance, audits, strict ordering       | No       | 3           | Slow    |
+| D — Swarm / Parallel Specialists | Large refactors, bulk file changes        | Maximum  | 2           | Fastest |
+| E — Supervisor-of-Supervisors    | Enterprise monorepos, multi-project       | Yes      | 4           | Medium  |
 
 ---
 
 ### Skill Taxonomy — 10 Categories
 
-| Category | Key Skills |
-|---|---|
-| Code Generation | `write_file`, `edit_file`, `scaffold`, `generate_from_schema` |
-| Code Analysis | `read_file`, `grep_code`, `analyze_ast`, `dependency_graph` |
-| Execution | `bash_exec`, `npm_run`, `python_exec`, `docker_run` |
-| Testing | `run_unit_tests`, `run_e2e`, `run_contract_tests`, `run_load_tests` |
-| Quality | `lint`, `type_check`, `security_scan`, `a11y_audit` |
-| Version Control | `git_commit`, `git_branch`, `git_merge`, `worktree_create`, `pr_create` |
-| API & Integration | `openapi_gen`, `graphql_gen`, `mock_server`, `webhook_handler` |
-| Infrastructure | `dockerfile_gen`, `compose_gen`, `github_actions_gen`, `terraform_gen` |
-| Memory & State | `vector_store_query`, `shared_state_read`, `shared_state_write` |
-| Human Interaction | `request_approval`, `request_clarification`, `escalate` |
+| Category          | Key Skills                                                              |
+| ----------------- | ----------------------------------------------------------------------- |
+| Code Generation   | `write_file`, `edit_file`, `scaffold`, `generate_from_schema`           |
+| Code Analysis     | `read_file`, `grep_code`, `analyze_ast`, `dependency_graph`             |
+| Execution         | `bash_exec`, `npm_run`, `python_exec`, `docker_run`                     |
+| Testing           | `run_unit_tests`, `run_e2e`, `run_contract_tests`, `run_load_tests`     |
+| Quality           | `lint`, `type_check`, `security_scan`, `a11y_audit`                     |
+| Version Control   | `git_commit`, `git_branch`, `git_merge`, `worktree_create`, `pr_create` |
+| API & Integration | `openapi_gen`, `graphql_gen`, `mock_server`, `webhook_handler`          |
+| Infrastructure    | `dockerfile_gen`, `compose_gen`, `github_actions_gen`, `terraform_gen`  |
+| Memory & State    | `vector_store_query`, `shared_state_read`, `shared_state_write`         |
+| Human Interaction | `request_approval`, `request_clarification`, `escalate`                 |
 
 ---
 
 ### Framework Decision Matrix
 
-| Framework | Best For | Pattern | 2026 Maturity | Role in Stack |
-|---|---|---|---|---|
-| Claude Agent SDK + Swarm | Claude-native full-stack | Parallel agent teams | High | **PRIMARY** |
-| LangGraph | Complex stateful workflows | Graph-based state machine | High | State layer |
-| CrewAI | Role-based team agents | Crew / Squad hierarchical | High | Persona pattern |
-| AutoGen | Multi-agent conversation | Conversational collaboration | Medium | Niche |
-| Semantic Kernel | .NET / Azure ecosystems | Plugin-based skill chains | High | Azure shops |
-| ccswarm | Claude Code CLI teams | Git-worktree parallel | Medium | Dev tooling |
-| Amazon Bedrock AgentCore | AWS-hosted agents | Managed platform | High | AWS shops |
+| Framework                | Best For                   | Pattern                      | 2026 Maturity | Role in Stack   |
+| ------------------------ | -------------------------- | ---------------------------- | ------------- | --------------- |
+| Claude Agent SDK + Swarm | Claude-native full-stack   | Parallel agent teams         | High          | **PRIMARY**     |
+| LangGraph                | Complex stateful workflows | Graph-based state machine    | High          | State layer     |
+| CrewAI                   | Role-based team agents     | Crew / Squad hierarchical    | High          | Persona pattern |
+| AutoGen                  | Multi-agent conversation   | Conversational collaboration | Medium        | Niche           |
+| Semantic Kernel          | .NET / Azure ecosystems    | Plugin-based skill chains    | High          | Azure shops     |
+| ccswarm                  | Claude Code CLI teams      | Git-worktree parallel        | Medium        | Dev tooling     |
+| Amazon Bedrock AgentCore | AWS-hosted agents          | Managed platform             | High          | AWS shops       |
 
 ---
 
 ### Anti-Patterns Quick Reference
 
-| Anti-Pattern | Why It Fails |
-|---|---|
-| One mega-agent for everything | Context exhaustion, no parallelism, unmaintainable |
-| Direct agent-to-agent calls | Tight coupling, race conditions, hard to debug |
-| DB write access to production | Unrecoverable data corruption risk |
-| Skipping the contract phase | FE and BE build against different assumptions |
-| No human checkpoints | Misunderstandings compound into unreviewable changesets |
-| Agents sharing a Git branch | File conflicts, lost work, non-deterministic merges |
-| No token budgets | Costs spiral, models hallucinate from context overload |
-| Hardcoded tool permissions | Security vulnerabilities, agents exceed intended scope |
+| Anti-Pattern                  | Why It Fails                                            |
+| ----------------------------- | ------------------------------------------------------- |
+| One mega-agent for everything | Context exhaustion, no parallelism, unmaintainable      |
+| Direct agent-to-agent calls   | Tight coupling, race conditions, hard to debug          |
+| DB write access to production | Unrecoverable data corruption risk                      |
+| Skipping the contract phase   | FE and BE build against different assumptions           |
+| No human checkpoints          | Misunderstandings compound into unreviewable changesets |
+| Agents sharing a Git branch   | File conflicts, lost work, non-deterministic merges     |
+| No token budgets              | Costs spiral, models hallucinate from context overload  |
+| Hardcoded tool permissions    | Security vulnerabilities, agents exceed intended scope  |
 
 ---
 
 ### Performance Budgets (Default Thresholds)
 
-| Metric | Target | Agent Responsible |
-|---|---|---|
-| Largest Contentful Paint (LCP) | < 2500 ms | PerformanceAgent |
-| JS Bundle Size | < 200 kb | PerformanceAgent |
-| API p95 Latency | < 200 ms | PerformanceAgent |
-| Unit Test Coverage | > 80% | QAOrchestrator |
-| E2E Test Pass Rate | 100% | QAOrchestrator |
-| Blocking Code Review Issues | 0 | CodeReviewAgent |
-| OWASP Critical Findings | 0 | AuthSecurityAgent |
+| Metric                         | Target    | Agent Responsible |
+| ------------------------------ | --------- | ----------------- |
+| Largest Contentful Paint (LCP) | < 2500 ms | PerformanceAgent  |
+| JS Bundle Size                 | < 200 kb  | PerformanceAgent  |
+| API p95 Latency                | < 200 ms  | PerformanceAgent  |
+| Unit Test Coverage             | > 80%     | QAOrchestrator    |
+| E2E Test Pass Rate             | 100%      | QAOrchestrator    |
+| Blocking Code Review Issues    | 0         | CodeReviewAgent   |
+| OWASP Critical Findings        | 0         | AuthSecurityAgent |
 
 ---
 
-*Sources & Further Reading:*
+_Sources & Further Reading:_
+
 - [Choosing the right orchestration pattern — Kore.ai](https://www.kore.ai/blog/choosing-the-right-orchestration-pattern-for-multi-agent-systems)
 - [The 2026 Guide to Agentic Workflow Architectures — Stack AI](https://www.stack-ai.com/blog/the-2026-guide-to-agentic-workflow-architectures)
 - [Multi-Agent Supervisor Architecture — Databricks](https://www.databricks.com/blog/multi-agent-supervisor-architecture-orchestrating-enterprise-ai-scale)

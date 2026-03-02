@@ -1,4 +1,5 @@
 # Full-Stack Agentic AI Orchestrator
+
 **Version 2026.2 · Based on Latest Production Patterns (Feb 2026)**
 
 > A hierarchical multi-agent system that decomposes any full-stack development
@@ -51,15 +52,16 @@ Stack: Next.js 15 + Fastify 5 + PostgreSQL 17
 
 ## Files in This Repository
 
-| File | Contents |
-|---|---|
-| [personas/](personas/README.md) | All 17 agent personas — one file per agent, organised by tier |
-| [patterns.md](patterns.md) | 5 orchestration patterns with ASCII diagrams + pattern selector |
-| [skills.md](skills.md) | Skill taxonomy (10 categories), MCP tool registry, anti-patterns |
-| [architecture.md](architecture.md) | 7-layer AI stack, parallel execution model, Git worktree layout |
-| [frameworks.md](frameworks.md) | Framework decision matrix, recommended composite stack, tech stack |
-| [quickstart.md](quickstart.md) | Ready-to-run configs — CrewAI YAML, LangGraph Python, Claude SDK TypeScript, Docker Compose |
-| [ORCHESTRATOR.md](ORCHESTRATOR.md) | Full monolithic reference (all sections in one file) |
+| File                                     | Contents                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [personas/](personas/README.md)          | All 17 agent personas — one file per agent, organised by tier                               |
+| [patterns.md](patterns.md)               | 5 orchestration patterns with ASCII diagrams + pattern selector                             |
+| [skills.md](skills.md)                   | Skill taxonomy (10 categories), MCP tool registry, anti-patterns                            |
+| [architecture.md](architecture.md)       | 7-layer AI stack, parallel execution model, Git worktree layout                             |
+| [frameworks.md](frameworks.md)           | Framework decision matrix, recommended composite stack, tech stack                          |
+| [quickstart.md](quickstart.md)           | Ready-to-run configs — CrewAI YAML, LangGraph Python, Claude SDK TypeScript, Docker Compose |
+| [express-backend.md](express-backend.md) | Express-Template backend — folder structure, all params, feature scaffolding, agent mapping |
+| [ORCHESTRATOR.md](ORCHESTRATOR.md)       | Full monolithic reference (all sections in one file)                                        |
 
 ---
 
@@ -99,53 +101,53 @@ Stack: Next.js 15 + Fastify 5 + PostgreSQL 17
 
 ## Agent Roster at a Glance
 
-| Agent | Tier | Squad | Model | Worktree |
-|---|---|---|---|---|
-| MasterOrchestrator | T0 | Orchestration | claude-opus-4-6 | main |
-| SynthesisAgent | T3 | Synthesis | claude-opus-4-6 | main |
-| UIArchitect | T1A | Frontend | claude-sonnet-4-6 | fe-worktree |
-| ComponentDeveloper | T1A | Frontend | claude-sonnet-4-6 | fe-worktree |
-| StylingAgent | T1A | Frontend | claude-sonnet-4-6 | fe-worktree |
-| StateAgent | T1A | Frontend | claude-sonnet-4-6 | fe-worktree |
-| A11yUXAgent | T1A | Frontend | claude-sonnet-4-6 | fe-worktree |
-| APIArchitect | T1B | Backend | claude-sonnet-4-6 | be-worktree |
-| DataModelAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree |
-| BusinessLogicAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree |
-| AuthSecurityAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree |
-| IntegrationAgent | T1B | Backend | claude-sonnet-4-6 | be-worktree |
-| QAOrchestrator | T2 | CrossCutting | claude-sonnet-4-6 | qa-worktree |
-| DevOpsAgent | T2 | CrossCutting | claude-sonnet-4-6 | infra-worktree |
-| CodeReviewAgent | T2 | CrossCutting | claude-sonnet-4-6 | main |
-| DocumentationAgent | T2 | CrossCutting | claude-sonnet-4-6 | docs-worktree |
-| PerformanceAgent | T2 | CrossCutting | claude-sonnet-4-6 | main |
+| Agent              | Tier | Squad         | Model             | Worktree       |
+| ------------------ | ---- | ------------- | ----------------- | -------------- |
+| MasterOrchestrator | T0   | Orchestration | claude-opus-4-6   | main           |
+| SynthesisAgent     | T3   | Synthesis     | claude-opus-4-6   | main           |
+| UIArchitect        | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    |
+| ComponentDeveloper | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    |
+| StylingAgent       | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    |
+| StateAgent         | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    |
+| A11yUXAgent        | T1A  | Frontend      | claude-sonnet-4-6 | fe-worktree    |
+| APIArchitect       | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    |
+| DataModelAgent     | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    |
+| BusinessLogicAgent | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    |
+| AuthSecurityAgent  | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    |
+| IntegrationAgent   | T1B  | Backend       | claude-sonnet-4-6 | be-worktree    |
+| QAOrchestrator     | T2   | CrossCutting  | claude-sonnet-4-6 | qa-worktree    |
+| DevOpsAgent        | T2   | CrossCutting  | claude-sonnet-4-6 | infra-worktree |
+| CodeReviewAgent    | T2   | CrossCutting  | claude-sonnet-4-6 | main           |
+| DocumentationAgent | T2   | CrossCutting  | claude-sonnet-4-6 | docs-worktree  |
+| PerformanceAgent   | T2   | CrossCutting  | claude-sonnet-4-6 | main           |
 
 ---
 
 ## Core Design Principles
 
-| Principle | Description |
-|---|---|
-| **Parallel-First** | FE and BE tracks always run concurrently in separate Git worktrees |
-| **Contract-First** | API contract (OpenAPI/GraphQL) is generated and human-approved before any FE or BE agent starts |
-| **Persona-Driven** | Every agent has role, goal, backstory, tools, and constraints |
-| **MCP-Native** | All tools exposed via Model Context Protocol servers |
-| **Human-in-the-Loop** | Mandatory checkpoints: contract approval → architecture review → final PR merge |
-| **Fail-Safe** | No agent has write access to production or `main` branch |
+| Principle             | Description                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| **Parallel-First**    | FE and BE tracks always run concurrently in separate Git worktrees                              |
+| **Contract-First**    | API contract (OpenAPI/GraphQL) is generated and human-approved before any FE or BE agent starts |
+| **Persona-Driven**    | Every agent has role, goal, backstory, tools, and constraints                                   |
+| **MCP-Native**        | All tools exposed via Model Context Protocol servers                                            |
+| **Human-in-the-Loop** | Mandatory checkpoints: contract approval → architecture review → final PR merge                 |
+| **Fail-Safe**         | No agent has write access to production or `main` branch                                        |
 
 ---
 
 ## Quality Gates (Non-Negotiable)
 
-| Gate | Threshold | Blocks |
-|---|---|---|
-| Unit test coverage | > 80% | Synthesis merge |
-| E2E test pass rate | 100% | Synthesis merge |
-| Blocking code review issues | 0 | Synthesis merge |
-| OWASP critical findings | 0 | Synthesis merge |
-| LCP (web performance) | < 2500 ms | Performance sign-off |
-| API p95 latency | < 200 ms | Performance sign-off |
-| JS bundle size | < 200 kb | Performance sign-off |
+| Gate                        | Threshold | Blocks               |
+| --------------------------- | --------- | -------------------- |
+| Unit test coverage          | > 80%     | Synthesis merge      |
+| E2E test pass rate          | 100%      | Synthesis merge      |
+| Blocking code review issues | 0         | Synthesis merge      |
+| OWASP critical findings     | 0         | Synthesis merge      |
+| LCP (web performance)       | < 2500 ms | Performance sign-off |
+| API p95 latency             | < 200 ms  | Performance sign-off |
+| JS bundle size              | < 200 kb  | Performance sign-off |
 
 ---
 
-*See [ORCHESTRATOR.md](ORCHESTRATOR.md) for the full monolithic reference.*
+_See [ORCHESTRATOR.md](ORCHESTRATOR.md) for the full monolithic reference._
